@@ -76,6 +76,7 @@ export interface IssueFormProps {
   isProjectSelectionDisabled?: boolean;
   showActionButtons?: boolean;
   dataResetProperties?: any[];
+  onProjectChange?: (projectId: string) => void;
 }
 
 export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormProps) {
@@ -100,6 +101,7 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
     isProjectSelectionDisabled = false,
     showActionButtons = true,
     dataResetProperties = [],
+    onProjectChange,
   } = props;
 
   // states
@@ -159,9 +161,15 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
 
   const { getIndex } = getTabIndex(ETabIndices.ISSUE_FORM, isMobile);
 
+  const prevProjectIdRef = useRef(projectId);
+
   //reset few fields on projectId change
   useEffect(() => {
-    if (isDirty) {
+    if (projectId) {
+      onProjectChange?.(projectId);
+    }
+    if (projectId && prevProjectIdRef.current !== projectId) {
+      prevProjectIdRef.current = projectId;
       if (workItemTemplateId) {
         // reset work item template id
         setWorkItemTemplateId(null);
@@ -170,8 +178,8 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
       } else {
         reset(getUpdateFormDataForReset(projectId, getValues()));
       }
+      if (routeProjectId !== projectId) fetchCycles(workspaceSlug?.toString(), projectId);
     }
-    if (projectId && routeProjectId !== projectId) fetchCycles(workspaceSlug?.toString(), projectId);
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [projectId]);
