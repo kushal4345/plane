@@ -23,6 +23,7 @@ from plane.db.models import (
     IssueRelation,
     Label,
     ProjectMember,
+    Project,
     State,
     User,
     EstimatePoint,
@@ -73,7 +74,6 @@ class IssueSerializer(BaseSerializer):
         read_only_fields = [
             "id",
             "workspace",
-            "project",
             "created_by",
             "updated_by",
             "updated_at",
