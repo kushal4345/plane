@@ -406,6 +406,7 @@ export const CreateUpdateIssueModalBase = observer(function CreateUpdateIssueMod
     isDuplicateModalOpen: isDuplicateModalOpen,
     handleDuplicateIssueModal: handleDuplicateIssueModal,
     isProjectSelectionDisabled: isProjectSelectionDisabled,
+    onProjectChange: (newProjectId) => setActiveProjectId(newProjectId),
   };
 
   return (
